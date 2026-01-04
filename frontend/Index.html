@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pro+ : Your Intelligent Assistant</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='100%25' height='100%25' rx='10' fill='%2310a37f'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='28' fill='%23ffffff' font-family='Segoe UI, Arial, sans-serif'%3EAI%2B%3C/text%3E%3C/svg%3E">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #10a37f;
+            --secondary-color: #19c37d;
+            --bg-dark: #343541;
+            --bg-light: #444654;
+            --text-primary: #ececf1;
+            --text-secondary: #c5c5d2;
+            --border-color: #565869;
+            --hover-bg: #2a2b32;
+        }
+
+        /* Light theme variables */
+        body.light-theme {
+            --bg-dark: #ffffff;
+            --bg-light: #f7f7f8;
+            --text-primary: #1f1f1f;
+            --text-secondary: #666666;
+            --border-color: #d9d9e3;
+            --hover-bg: #ececf1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(52, 53, 65, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        body.light-theme .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #ff6b35);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Hamburger Menu - Always visible */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+        }
+
+        .hamburger:hover {
+            background: var(--hover-bg);
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        body.light-theme .hamburger span {
+            background: #1f1f1f;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 70px;
+            right: -100%;
+            flex-direction: column;
+            background: var(--bg-light);
+            min-width: 250px;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            box-shadow: -5px 5px 20px rgba(0,0,0,0.3);
+            border-radius: 0 0 0 20px;
+            list-style: none;
+        }
+
+        body.light-theme .nav-links {
+            box-shadow: -5px 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-links.active {
+            right: 0;
+        }
+
+        .nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.8rem 1.2rem;
+            display: block;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background: var(--hover-bg);
+            transform: translateX(10px);
+            color: var(--primary-color);
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 0;
+            background: var(--primary-color);
+            transition: height 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::before {
+            height: 60%;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--hover-bg);
+            transform: translateX(10px);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .user-profile:hover .user-avatar {
+            transform: scale(1.1);
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 70px);
+            padding: 2rem;
+        }
+
+        .login-container {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            max-width: 400px;
+            width: 100%;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16, 163, 127, 0.4);
+        }
+
+        /* Chat Container */
+        .chat-container {
+            display: none;
+            flex-direction: column;
+            height: calc(100vh - 70px);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-left: 3rem;
+        }
+
+        .message.assistant {
+            background: var(--bg-dark);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-right: 3rem;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 1rem;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Chat Input */
+        .chat-input-container {
+            padding: 1.5rem 2rem;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .input-actions {
+            position: relative;
+        }
+
+        .add-btn {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-btn:hover {
+            background: var(--hover-bg);
+            border-color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .input-options-menu {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            background: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 0.5rem;
+            min-width: 250px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .input-options-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .input-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .input-option:hover {
+            background: var(--hover-bg);
+        }
+
+        .input-option-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .input-option-text {
+            flex: 1;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.1);
+        }
+
+        .send-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 163, 127, 0.4);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+        }
+
+        /* File Preview */
+        .file-preview-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .file-preview {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .file-preview img,
+        .file-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-preview-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            font-size: 2rem;
+        }
+
+        .file-preview-remove {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #ef4444;
+            border: 2px solid var(--bg-light);
+            border-radius: 50%;
+            color: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .file-preview-remove:hover {
+            transform: scale(1.1);
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        /* Profile Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .profile-section {
+            text-align: center;
+        }
+
+        .theme-toggle {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .theme-toggle:hover::before {
+            opacity: 1;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        body.light-theme .theme-toggle {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        body.light-theme .theme-toggle:hover {
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .temp-chat-btn {
+            height: 45px;
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1.2rem;
+            gap: 0.7rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .temp-chat-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 163, 127, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .temp-chat-btn:hover::before {
+            left: 100%;
+        }
+
+        .temp-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16, 163, 127, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .temp-chat-btn.active {
+            background: linear-gradient(135deg, #10a37f, #19c37d);
+            color: white;
+            border-color: #10a37f;
+            box-shadow: 0 5px 20px rgba(16, 163, 127, 0.5);
+        }
+
+        .temp-chat-btn.active:hover {
+            box-shadow: 0 7px 25px rgba(16, 163, 127, 0.7);
+        }
+
+        .temp-indicator {
+            width: 10px;
+            height: 10px;
+            background: #10a37f;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            flex-shrink: 0;
+        }
+
+        .temp-chat-btn.active .temp-indicator {
+            background: white;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.3);
+            }
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                top: 70px;
+                min-width: 200px;
+            }
+
+            .temp-chat-btn span:not(.temp-indicator) {
+                display: none;
+            }
+
+            .temp-chat-btn {
+                width: 45px;
+                height: 45px;
+                padding: 0.5rem;
+                border-radius: 50%;
+            }
+
+            .nav-controls {
+                gap: 0.7rem;
+            }
+
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            .message.user {
+                margin-left: 1rem;
+            }
+
+            .message.assistant {
+                margin-right: 1rem;
+            }
+
+            .chat-messages {
+                padding: 1rem;
+            }
+
+            .login-container {
+                padding: 2rem;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">AI Pro+</div>
+        <div class="nav-right">
+            <div class="nav-controls">
+                <button class="temp-chat-btn" id="tempChatBtn" title="Temporary Chat Mode">
+                    <div class="temp-indicator"></div>
+                    <span>Temp Chat</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home"> Home</a></li>
+            <li><a href="#features"> Features</a></li>
+            <li><a href="#about"> About</a></li>
+            <li class="hidden" id="navProfile">
+                <div class="user-profile" id="userProfileNav">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2310a37f'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Arial'%3EU%3C/text%3E%3C/svg%3E" alt="User" class="user-avatar" id="navAvatar">
+                    <span id="navUsername">User</span>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <h2>Welcome Back!</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="photoUrl">Profile URL (Optional)</label>
+                    <input type="url" id="photoUrl" placeholder="https://example.com">
+                </div>
+                <button type="submit" class="btn">Login / Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+                <div class="message-content">
+                    <strong>AI Assistant</strong>
+                    <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="file-preview-container" id="filePreviewContainer"></div>
+            <div class="chat-input-wrapper">
+                <div class="input-actions">
+                    <button class="add-btn" id="addBtn">+</button>
+                    <div class="input-options-menu" id="inputOptionsMenu">
+                        <div class="input-option" id="uploadImageOption">
+                            <div class="input-option-icon">📎</div>
+                            <div class="input-option-text">Add photos & files</div>
+                        </div>
+                        <div class="input-option" id="takePhotoOption">
+                            <div class="input-option-icon">📷</div>
+                            <div class="input-option-text">Take photo</div>
+                        </div>
+                        <div class="input-option" id="uploadVideoOption">
+                            <div class="input-option-icon">🎥</div>
+                            <div class="input-option-text">Upload video</div>
+                        </div>
+                        <div class="input-option" id="uploadDocumentOption">
+                            <div class="input-option-icon">📄</div>
+                            <div class="input-option-text">Upload document</div>
+                        </div>
+                        <div class="input-option" id="uploadAudioOption">
+                            <div class="input-option-icon">🎵</div>
+                            <div class="input-option-text">Upload audio</div>
+                        </div>
+                        <div class="input-option" id="recordAudioOption">
+                            <div class="input-option-icon">🎤</div>
+                            <div class="input-option-text">Record audio</div>
+                        </div>
+                    </div>
+                </div>
+                <textarea class="chat-input" id="chatInput" placeholder="Type your message here..." rows="1"></textarea>
+                <button class="send-btn" id="sendBtn">Send</button>
+            </div>
+            
+            <!-- Hidden file inputs -->
+            <input type="file" id="imageInput" class="hidden-input" accept="image/*" multiple>
+            <input type="file" id="videoInput" class="hidden-input" accept="video/*">
+            <input type="file" id="documentInput" class="hidden-input" accept=".pdf,.doc,.docx,.txt,.xlsx,.xls,.ppt,.pptx">
+            <input type="file" id="audioInput" class="hidden-input" accept="audio/*">
+            <input type="file" id="cameraInput" class="hidden-input" accept="image/*" capture="environment">
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>User Profile</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="profile-section">
+                <img src="" alt="Profile" class="profile-avatar-large" id="modalAvatar">
+                <h3 id="modalUsername">Username</h3>
+                <p id="modalEmail">email@example.com</p>
+                <button class="btn" id="logoutBtn" style="margin-top: 2rem;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    // ...existing code...
+<script>
+/* Full script — replace the existing <script> section in Index.html with this */
+    // User data
+    let currentUser = null;
+    let attachedFiles = [];
+    let isTemporaryChat = false;
+    let isDarkTheme = true;
+
+    // DOM Elements
+    const loginScreen = document.getElementById('loginScreen');
+    const chatContainer = document.getElementById('chatContainer');
+    const loginForm = document.getElementById('loginForm');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    const navProfile = document.getElementById('navProfile');
+    const userProfileNav = document.getElementById('userProfileNav');
+    const profileModal = document.getElementById('profileModal');
+    const closeModal = document.getElementById('closeModal');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const tempChatBtn = document.getElementById('tempChatBtn');
+
+    // Input options elements
+    const addBtn = document.getElementById('addBtn');
+    const inputOptionsMenu = document.getElementById('inputOptionsMenu');
+    const filePreviewContainer = document.getElementById('filePreviewContainer');
+
+    // File inputs
+    const imageInput = document.getElementById('imageInput');
+    const videoInput = document.getElementById('videoInput');
+    const documentInput = document.getElementById('documentInput');
+    const audioInput = document.getElementById('audioInput');
+    const cameraInput = document.getElementById('cameraInput');
+
+    // Theme toggle
+    themeToggle.addEventListener('click', () => {
+        isDarkTheme = !isDarkTheme;
+        document.body.classList.toggle('light-theme');
+        themeToggle.textContent = isDarkTheme ? '🌙' : '☀️';
+    });
+
+    // Temp chat toggle (unchanged behavior)
+    tempChatBtn.addEventListener('click', () => {
+        isTemporaryChat = !isTemporaryChat;
+        if (isTemporaryChat) {
+            tempChatBtn.classList.add('active');
+            if (!currentUser) {
+                currentUser = {
+                    username: 'Guest User',
+                    email: 'guest@temporary.chat',
+                    photo: `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23ff6b35'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E`,
+                    isGuest: true
+                };
+                document.getElementById('navAvatar').src = currentUser.photo;
+                document.getElementById('navUsername').textContent = currentUser.username;
+                document.getElementById('modalAvatar').src = currentUser.photo;
+                document.getElementById('modalUsername').textContent = currentUser.username;
+                document.getElementById('modalEmail').textContent = currentUser.email;
+                loginScreen.style.display = 'none';
+                chatContainer.style.display = 'flex';
+                navProfile.classList.remove('hidden');
+                chatMessages.innerHTML = `
+                    <div class="message assistant">
+                        <div class="message-content">
+                            <strong>AI Assistant</strong>
+                            <p>Welcome to Temporary Chat Mode! 🎭</p>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">Your messages in this session won't be saved. Feel free to ask anything!</p>
+                        </div>
+                    </div>
+                `;
+            }
+        } else {
+            tempChatBtn.classList.remove('active');
+            if (currentUser && currentUser.isGuest) {
+                currentUser = null;
+                attachedFiles = [];
+                filePreviewContainer.innerHTML = '';
+                profileModal.style.display = 'none';
+                chatContainer.style.display = 'none';
+                loginScreen.style.display = 'flex';
+                navProfile.classList.add('hidden');
+                chatMessages.innerHTML = `
+                    <div class="message assistant">
+                        <div class="message-content">
+                            <strong>AI Assistant</strong>
+                            <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    });
+
+    // Input options
+    addBtn.addEventListener('click', (e) => { e.stopPropagation(); inputOptionsMenu.classList.toggle('active'); });
+    document.addEventListener('click', (e) => { if (!inputOptionsMenu.contains(e.target) && e.target !== addBtn) inputOptionsMenu.classList.remove('active'); });
+
+    document.getElementById('uploadImageOption').addEventListener('click', () => { imageInput.click(); inputOptionsMenu.classList.remove('active'); });
+    document.getElementById('takePhotoOption').addEventListener('click', () => { cameraInput.click(); inputOptionsMenu.classList.remove('active'); });
+    document.getElementById('uploadVideoOption').addEventListener('click', () => { videoInput.click(); inputOptionsMenu.classList.remove('active'); });
+    document.getElementById('uploadDocumentOption').addEventListener('click', () => { documentInput.click(); inputOptionsMenu.classList.remove('active'); });
+    document.getElementById('uploadAudioOption').addEventListener('click', () => { audioInput.click(); inputOptionsMenu.classList.remove('active'); });
+    document.getElementById('recordAudioOption').addEventListener('click', () => { alert('Audio recording feature would be implemented with Web Audio API'); inputOptionsMenu.classList.remove('active'); });
+
+    function handleFileSelect(files, type) {
+        Array.from(files).forEach(file => {
+            const fileObj = { file, type, url: URL.createObjectURL(file) };
+            attachedFiles.push(fileObj);
+            addFilePreview(fileObj);
+        });
+    }
+
+    function addFilePreview(fileObj) {
+        const previewDiv = document.createElement('div');
+        previewDiv.className = 'file-preview';
+        if (fileObj.type === 'image') previewDiv.innerHTML = `<img src="${fileObj.url}" alt="Preview"><div class="file-preview-remove" onclick="removeFile('${fileObj.url}')">×</div>`;
+        else if (fileObj.type === 'video') previewDiv.innerHTML = `<video src="${fileObj.url}"></video><div class="file-preview-remove" onclick="removeFile('${fileObj.url}')">×</div>`;
+        else if (fileObj.type === 'audio') previewDiv.innerHTML = `<div class="file-preview-icon">🎵</div><div class="file-preview-remove" onclick="removeFile('${fileObj.url}')">×</div>`;
+        else previewDiv.innerHTML = `<div class="file-preview-icon">📄</div><div class="file-preview-remove" onclick="removeFile('${fileObj.url}')">×</div>`;
+        filePreviewContainer.appendChild(previewDiv);
+    }
+
+    window.removeFile = function(url) { attachedFiles = attachedFiles.filter(f => f.url !== url); renderFilePreviews(); };
+    function renderFilePreviews() { filePreviewContainer.innerHTML = ''; attachedFiles.forEach(fileObj => addFilePreview(fileObj)); }
+
+    imageInput.addEventListener('change', (e) => { handleFileSelect(e.target.files, 'image'); e.target.value = ''; });
+    cameraInput.addEventListener('change', (e) => { handleFileSelect(e.target.files, 'image'); e.target.value = ''; });
+    videoInput.addEventListener('change', (e) => { handleFileSelect(e.target.files, 'video'); e.target.value = ''; });
+    documentInput.addEventListener('change', (e) => { handleFileSelect(e.target.files, 'document'); e.target.value = ''; });
+    audioInput.addEventListener('change', (e) => { handleFileSelect(e.target.files, 'audio'); e.target.value = ''; });
+
+    // Navigation UI
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('active'); }));
+
+    // Login
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const photoUrl = document.getElementById('photoUrl').value;
+        currentUser = { username, email, photo: photoUrl || `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2310a37f'/%3E%3Ctext x='50' y='50' text-anchor='middle' dy='.3em' fill='white' font-size='40' font-family='Arial'%3E${username.charAt(0).toUpperCase()}%3C/text%3E%3C/svg%3E` };
+        document.getElementById('navAvatar').src = currentUser.photo;
+        document.getElementById('navUsername').textContent = currentUser.username;
+        document.getElementById('modalAvatar').src = currentUser.photo;
+        document.getElementById('modalUsername').textContent = currentUser.username;
+        document.getElementById('modalEmail').textContent = currentUser.email;
+        loginScreen.style.display = 'none';
+        chatContainer.style.display = 'flex';
+        navProfile.classList.remove('hidden');
+    });
+
+    // Profile modal
+    userProfileNav.addEventListener('click', () => { profileModal.style.display = 'flex'; });
+    closeModal.addEventListener('click', () => { profileModal.style.display = 'none'; });
+    profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.style.display = 'none'; });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+        currentUser = null; attachedFiles = []; filePreviewContainer.innerHTML = ''; profileModal.style.display = 'none';
+        chatContainer.style.display = 'none'; loginScreen.style.display = 'flex'; navProfile.classList.add('hidden'); loginForm.reset();
+        isTemporaryChat = false; tempChatBtn.classList.remove('active');
+        chatMessages.innerHTML = `<div class="message assistant"><div class="message-content"><strong>AI Assistant</strong><p>Hello! I'm your AI assistant. How can I help you today?</p></div></div>`;
+    });
+
+    // Fallback response generator (used only if backend fails)
+    function generateResponse(message) {
+        const responses = [
+            `That's an interesting question about "${message}". Let me help you with that.`,
+            `I understand you're asking about "${message}". Here's what I know...`,
+            `Great question! Regarding "${message}", I'd say...`,
+            `Thanks for asking about "${message}". Let me provide some insights.`,
+            `I'd be happy to help with "${message}". Here's my response...`
+        ];
+        return responses[Math.floor(Math.random() * responses.length)];
+    }
+
+    // Send message (async) — shows typing indicator until backend reply
+    async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message && attachedFiles.length === 0) return;
+
+        // Build message HTML for user
+        let messageContent = `<strong>${(currentUser && currentUser.username) || 'User'}</strong>`;
+        if (isTemporaryChat) messageContent += ' <span style="color: #ff6b35; font-size: 0.8rem;">(Temporary)</span>';
+        if (attachedFiles.length > 0) {
+            messageContent += '<div style="margin-top: 0.5rem; display:flex;flex-wrap:wrap;gap:0.5rem;">';
+            attachedFiles.forEach(fileObj => {
+                if (fileObj.type === 'image') messageContent += `<img src="${fileObj.url}" style="max-width:200px;border-radius:8px;">`;
+                else if (fileObj.type === 'video') messageContent += `<video src="${fileObj.url}" controls style="max-width:200px;border-radius:8px;"></video>`;
+                else if (fileObj.type === 'audio') messageContent += `<audio src="${fileObj.url}" controls style="max-width:200px;"></audio>`;
+                else messageContent += `<div style="padding:0.5rem 1rem;background:var(--bg-dark);border-radius:8px;">📄 ${fileObj.file.name}</div>`;
+            });
+            messageContent += '</div>';
+        }
+        if (message) messageContent += `<p style="margin-top:${attachedFiles.length>0?'0.5rem':'0'};">${message}</p>`;
+
+        // Append user message
+        const userMessageDiv = document.createElement('div');
+        userMessageDiv.className = 'message user';
+        userMessageDiv.innerHTML = `<div class="message-content">${messageContent}</div>`;
+        chatMessages.appendChild(userMessageDiv);
+
+        // Clear input & previews
+        chatInput.value = ''; attachedFiles = []; filePreviewContainer.innerHTML = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Typing indicator
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message assistant typing';
+        typingDiv.innerHTML = `<div class="message-content"><strong>AI Assistant</strong><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
+        chatMessages.appendChild(typingDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Disable while waiting
+        sendBtn.disabled = true; chatInput.disabled = true;
+
+        try {
+            // POST to backend /chat — expects JSON { message }
+            console.log('Sending message to backend:', message);
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+            });
+
+            let aiText;
+            if (res.ok) {
+                const data = await res.json();
+                aiText = data.reply || 'No reply from assistant.';
+            } else {
+                aiText = `⚠️ Server error (${res.status})`;
+            }
+
+            // Remove loader and show AI reply
+            typingDiv.remove();
+            const aiMessageDiv = document.createElement('div');
+            aiMessageDiv.className = 'message assistant';
+            aiMessageDiv.innerHTML = `<div class="message-content"><strong>AI Assistant</strong><p>${aiText}</p></div>`;
+            chatMessages.appendChild(aiMessageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        } catch (err) {
+            console.error('Chat request failed:', err);
+            // keep typing for a short time then show fallback
+            await new Promise(r => setTimeout(r, 800));
+            typingDiv.remove();
+            const fallback = generateResponse(message || 'your attachment');
+            const aiMessageDiv = document.createElement('div');
+            aiMessageDiv.className = 'message assistant';
+            aiMessageDiv.innerHTML = `<div class="message-content"><strong>AI Assistant</strong><p>${fallback}</p></div>`;
+            chatMessages.appendChild(aiMessageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        } finally {
+            sendBtn.disabled = false; chatInput.disabled = false; chatInput.focus();
+        }
+    }
+
+    // Event listeners
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+
+    // Auto-resize textarea
+    chatInput.addEventListener('input', function() { this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 150) + 'px'; });
+</script>
+// ...existing code...
+</body>
+</html>
