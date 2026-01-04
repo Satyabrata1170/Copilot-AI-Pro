@@ -1,0 +1,9 @@
+# Environment files
+backend/.env
+
+# Python virtual env
+.venv/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
